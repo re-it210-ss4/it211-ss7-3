@@ -1,0 +1,16 @@
+PHẦN 1: PHÂN TÍCH (Nội dung file phan_tich.md)
+1. Định nghĩa Input/Output
+Input:
+Tham số otp (kiểu chuỗi) được truyền vào các hàm nghiệp vụ nhạy cảm.
+Thông tin ngữ cảnh của phương thức đang thực thi (tên hàm, danh sách đối số).
+Output:
+Trường hợp OTP hợp lệ: Cho phép hàm gốc tiếp tục chạy và trả về kết quả thành công.
+Trường hợp OTP trống hoặc sai: Ngăn chặn hàm chạy và lập tức trả về chuỗi thông báo lỗi tương ứng
+("Rút tiền thất bại: Sai OTP" hoặc "Chuyển khoản thất bại: Sai OTP").
+2. Tại sao dùng Custom Annotation tối ưu hơn Pointcut quét theo tên hàm?
+Tránh lỗi khi đổi tên hàm (Refactoring Safe): Nếu dùng Pointcut quét theo tên (ví dụ: withdraw), khi dev đổi tên hàm thành rutTien,
+cơ chế bảo mật sẽ bị mất hiệu lực hoàn toàn. Dùng Annotation giúp giữ nguyên lớp bảo mật bất kể tên hàm thay đổi.
+Tường minh và dễ bảo trì: Việc đánh dấu trực tiếp @RequiresOTP giúp lập trình viên nhìn vào là biết ngay hàm có yêu cầu bảo mật,
+ không cần tìm kiếm cấu hình ẩn trong file Aspect.
+Kiểm soát chính xác (Granular Control): Dễ dàng bật/tắt tính năng bảo mật cho từng hàm cụ thể thay vì áp dụng đại trà cho mọi hàm có chung từ khóa tên,
+giúp tránh quét nhầm các hàm không liên quan.
